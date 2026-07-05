@@ -1,0 +1,27 @@
+{
+  "name": "@kivio/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@kivio/auth": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@kivio/contract": "workspace:*",
+    "@kivio/db": "workspace:*",
+    "@orpc/openapi": "^1.0.0",
+    "@orpc/server": "^1.0.0",
+    "@orpc/zod": "^1.0.0",
+    "drizzle-orm": "^0.38.3",
+    "hono": "^4.6.14",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241224.0",
+    "typescript": "^5.7.2",
+    "wrangler": "^4.0.0"
+  }
+}

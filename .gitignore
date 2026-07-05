@@ -1,0 +1,12 @@
+node_modules
+.wrangler
+dist
+.output
+.vinxi
+.vercel
+.expo
+.env
+.env.*
+!.env.example
+.dev.vars
+.claude/settings.local.json

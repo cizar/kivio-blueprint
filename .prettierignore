@@ -1,0 +1,7 @@
+node_modules
+pnpm-lock.yaml
+.wrangler
+dist
+.output
+.vercel
+.expo

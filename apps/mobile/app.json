@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Kivio",
+    "slug": "kivio-mobile",
+    "scheme": "kivio",
+    "version": "0.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ar.kivio.mobile"
+    },
+    "android": {
+      "package": "ar.kivio.mobile"
+    },
+    "plugins": ["expo-router", "expo-secure-store"],
+    "extra": {
+      "coreUrl": "https://api.kivio.ar"
+    }
+  }
+}

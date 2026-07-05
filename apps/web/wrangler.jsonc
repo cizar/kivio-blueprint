@@ -1,0 +1,12 @@
+{
+  "name": "kivio-web",
+  "compatibility_date": "2025-01-01",
+  // More specific than this, api.kivio.ar/* (bound to kivio-core) wins on Cloudflare's
+  // route matching — this Worker gets every other kivio.ar subdomain (see docs/adr/0010).
+  "routes": [{ "pattern": "*.kivio.ar/*", "zone_name": "kivio.ar" }],
+  "vars": { "CORE_URL": "https://api.kivio.ar" },
+  // Worker-to-Worker calls must go through this, not a plain fetch() to CORE_URL — verified
+  // that fetching this account's own zone hostname (api.kivio.ar) from within another Worker
+  // on that zone times out (522), even though it works fine when hit directly from outside.
+  "services": [{ "binding": "CORE_SERVICE", "service": "kivio-core" }],
+}

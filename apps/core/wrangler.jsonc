@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kivio-core",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Caches hostname -> tenantId (see src/tenant.ts). Real namespace: kivio-core-tenant-domains.
+  // `wrangler dev` still simulates this locally by default (no live writes) unless run with
+  // --remote.
+  "kv_namespaces": [{ "binding": "TENANT_DOMAINS_KV", "id": "962957ba0db34eb4b7b33ef3ab3f1d8b" }],
+  // api.kivio.ar is this Worker's own fixed hostname — tenant subdomains ({slug}.kivio.ar)
+  // are reserved for apps/web (the frontend), which proxies to this API the same way it
+  // does in local dev (see apps/web/src/lib/proxy.ts), not routed to this Worker directly.
+  "routes": [{ "pattern": "api.kivio.ar/*", "zone_name": "kivio.ar" }],
+}
