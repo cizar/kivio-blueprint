@@ -66,4 +66,16 @@ export const platformRouter = os.router({
       return domain;
     }),
   },
+
+  me: {
+    // Powers the mobile app's tenant picker — mobile has no Host header to resolve a
+    // tenant from (see docs/adr/0010), so it needs to ask which schools the user is in.
+    tenants: os.me.tenants.handler(async ({ context }) => {
+      return context.db
+        .select({ tenant: tenants, role: memberships.role })
+        .from(memberships)
+        .innerJoin(tenants, eq(memberships.tenantId, tenants.id))
+        .where(eq(memberships.userId, context.user.id));
+    }),
+  },
 });

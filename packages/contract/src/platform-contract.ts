@@ -5,6 +5,7 @@ import {
   addDomainInputSchema,
   createTenantInputSchema,
   domainSchema,
+  myTenantsOutputSchema,
   tenantSchema,
 } from './schemas';
 
@@ -23,9 +24,16 @@ export const addDomainContract = oc
   .input(addDomainInputSchema)
   .output(domainSchema);
 
+export const myTenantsContract = oc
+  .route({ method: 'GET', path: '/me/tenants' })
+  .output(myTenantsOutputSchema);
+
 export const platformContract = {
   tenants: {
     create: createTenantContract,
     addDomain: addDomainContract,
+  },
+  me: {
+    tenants: myTenantsContract,
   },
 };

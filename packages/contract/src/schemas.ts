@@ -49,6 +49,15 @@ export const createTenantInputSchema = z.object({
     .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'slug must be lowercase alphanumeric with hyphens'),
 });
 
+// Powers the mobile app's tenant picker — there's no Host header to resolve from (see
+// docs/adr/0010), so the user needs to see which schools they actually belong to.
+export const myTenantsOutputSchema = z.array(
+  z.object({
+    tenant: tenantSchema,
+    role: roleSchema,
+  }),
+);
+
 // Allows an optional trailing :port — this is matched against the Host header verbatim
 // (see apps/core/src/tenant.ts), and Host always includes a non-default port (e.g. local
 // dev's :3001), not just bare DNS names as it would be in production.
